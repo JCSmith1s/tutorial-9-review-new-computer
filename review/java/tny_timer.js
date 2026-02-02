@@ -1,0 +1,52 @@
+"use strict";
+
+/*
+   New Perspectives on HTML5 and CSS3, 7th Edition
+   Tutorial 9
+   Review Assignment
+
+   Event Timer
+   Author: Josiah Smith
+   Date:   1/23/26
+
+*/
+
+showClock();
+setInterval("showClock()", 1000);
+
+
+function showClock(){
+
+   var thisDay = new Date();
+   var localDate = thisDay.toLocaleDateString();
+   var localTime = thisDay.toLocaleTimeString();
+
+   var jDate=nextJuly4(thisDay);
+
+   var days = (jDate - thisDay)/(1000*60*60*24);
+   var hrs = (days - Math.floor(days))*24;
+   var mins = (hrs - Math.floor(hrs))*60;
+   var secs = (mins - Math.floor(mins))*60
+
+   document.getElementById("currentTime").innerHTML = "<span>"+ localDate + "</span><span>"+ localTime + "</span>";
+
+   document.getElementById("dLeft").innerHTML = Math.floor(days);
+   document.getElementById("hLeft").innerHTML = Math.floor(hrs);
+   document.getElementById("mLeft").innerHTML = Math.floor(mins);
+   document.getElementById("sLeft").innerHTML = Math.floor(secs);
+
+}
+
+
+
+function nextJuly4(currentDay) {
+   var cYear = currentDay.getFullYear();
+   var jDate = new Date("July 4, 2018");
+   jDate.setHours(21);
+
+   jDate.setFullYear(cYear);
+   if ((jDate - currentDay) < 0) jDate.setFullYear(cYear + 1);
+
+   return jDate;
+}
+
